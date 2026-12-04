@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sathyabama Connect | Your Campus. Your Questions. One Smart Assistant.</title>
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Pure Custom CSS3 (No Tailwind, React, JSX, or External JS Libraries) -->
+    <style>
+        :root {
+            --inst-blue-950: #0E264A;
+            --inst-blue-900: #173B70;
+            --inst-blue-800: #1F4D91;
+            --inst-blue-100: #E8EEF6;
+            --inst-blue-50: #F2F6FB;
+            --inst-red-700: #911D2A;
+            --inst-red-600: #B32635;
+            --inst-red-50: #FDF2F3;
+            --inst-orange-600: #B86A22;
+            --inst-orange-500: #D98232;
+            --inst-orange-50: #FCF5EE;
+            --inst-green-600: #438052;
+            --inst-green-50: #F1F7F3;
+            --light-bg: #F5F7FA;
+            --dark-text: #202B3C;
+            --muted-text: #526075;
+            --border-color: #DCE3EC;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        body {
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =====================================================================
+           1. TOP NAVIGATION BAR
+           ===================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            border-bottom: 3px solid var(--inst-red-600);
+            box-shadow: 0 4px 12px rgba(14, 38, 74, 0.14);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            gap: 16px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .brand-logo:hover .brand-icon-box {
+            background-color: var(--inst-red-600);
+            border-color: var(--inst-red-600);
+        }
+
+        .brand-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+            color: var(--white);
+        }
+
+        .brand-title span {
+            color: var(--inst-orange-500);
+        }
+
+        .brand-subtitle {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #D5E0EE;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.92);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--inst-orange-500);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            background-color: var(--white);
+            color: var(--inst-blue-900);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.02em;
+            transition: all 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--inst-orange-500);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .mobile-drawer {
+            background-color: var(--inst-blue-950);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mobile-drawer a {
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        .mobile-drawer a:hover {
+            background-color: var(--inst-blue-800);
+        }
+
+        .mobile-drawer .mobile-cta {
+            margin-top: 6px;
+            text-align: center;
+            background-color: var(--inst-blue-900);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           2. HERO SECTION
+           ===================================================================== */
+        .hero-section {
+            position: relative;
+            background-color: var(--white);
+            background-image: radial-gradient(rgba(23, 59, 112, 0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
+            padding: 64px 0 76px;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .hero-left-stripe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background-color: var(--inst-blue-900);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background-color: var(--inst-blue-50);
+            border: 1px solid rgba(23, 59, 112, 0.15);
+            color: var(--inst-blue-900);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 18px;
+        }
+
+        .status-dot-green {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--inst-green-600);
+            display: inline-block;
+        }
+
+        .hero-heading-primary {
+            font-size: 2.55rem;
+            font-weight: 800;
+            color: var(--inst-blue-900);
+            line-height: 1.15;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-heading-secondary {
+            font-size: 2.15rem;
+            font-weight: 800;
+            color: var(--inst-red-600);
+            line-height: 1.2;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .accent-bars {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .bar-blue {
+            width: 56px;
+            height: 4px;
+            border-radius: 999px;
+            background-color: var(--inst-blue-900);
+        }
+
+        .bar-red {
+            width: 24px;
+            height: 4px;
+            border-radius: 999px;
+            background-color: var(--inst-red-600);
+        }
+
+        .bar-orange {
+            width: 14px;
+            height: 4px;
+            border-radius: 999px;
+            background-color: var(--inst-orange-500);
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--muted-text);
+            max-width: 600px;
+            margin-bottom: 26px;
+        }
+
+        .hero-description strong {
+            color: var(--inst-blue-900);
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .btn-primary-blue {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 26px;
+            border-radius: 12px;
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.03em;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(23, 59, 112, 0.22);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary-blue:hover {
+            background-color: var(--inst-blue-800);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-blue {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 22px;
+            border-radius: 12px;
+            background-color: var(--white);
+            color: var(--inst-blue-900);
+            border: 1px solid rgba(23, 59, 112, 0.24);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-outline-blue:hover {
+            background-color: var(--inst-blue-50);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.8rem;
+            color: var(--muted-text);
+            font-weight: 500;
+        }
+
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .hero-illustration svg {
+            width: 100%;
+            max-width: 440px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* =====================================================================
+           3 & 4. MAIN CHATBOT SECTION & LOADING ANIMATION
+           ===================================================================== */
+        .chatbot-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 56px 20px;
+        }
+
+        .chatbot-card {
+            background-color: var(--white);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 14px 36px rgba(23, 59, 112, 0.09);
+            overflow: hidden;
+        }
+
+        .chatbot-header {
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 3px solid var(--inst-red-600);
+        }
+
+        .bot-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .bot-avatar-box {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background-color: var(--white);
+            color: var(--inst-blue-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .bot-online-badge {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background-color: var(--inst-green-600);
+            border: 2px solid var(--inst-blue-900);
+        }
+
+        .chatbot-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .chatbot-subtitle {
+            font-size: 0.85rem;
+            color: #DCE6F2;
+            margin-top: 2px;
+        }
+
+        .btn-clear-chat {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 15px;
+            border-radius: 12px;
+            background-color: var(--inst-blue-800);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-clear-chat:hover {
+            background-color: var(--inst-red-600);
+        }
+
+        .chat-messages {
+            height: 410px;
+            overflow-y: auto;
+            padding: 26px 28px;
+            background-color: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #C4D0DF;
+            border-radius: 999px;
+        }
+
+        .msg-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: fadeInUp 0.3s ease-out forwards;
+        }
+
+        .msg-row.user-row {
+            justify-content: flex-end;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .msg-avatar-bot {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .msg-avatar-user {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background-color: var(--inst-blue-50);
+            border: 1px solid rgba(23, 59, 112, 0.16);
+            color: var(--inst-blue-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .bubble-bot {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            border-top-left-radius: 4px;
+            padding: 15px 20px;
+            max-width: 78%;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+            font-size: 0.94rem;
+            color: var(--dark-text);
+        }
+
+        .bubble-bot p {
+            margin-bottom: 8px;
+        }
+
+        .bubble-bot p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .bubble-bot ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .bubble-bot li {
+            margin-bottom: 5px;
+        }
+
+        .bubble-user {
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            border-radius: 18px;
+            border-top-right-radius: 4px;
+            padding: 13px 18px;
+            max-width: 75%;
+            font-size: 0.94rem;
+        }
+
+        .msg-category-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background-color: var(--inst-blue-50);
+            border: 1px solid rgba(23, 59, 112, 0.15);
+            color: var(--inst-blue-900);
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .msg-link-box {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #EEF2F6;
+        }
+
+        .msg-link-box a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--inst-blue-900);
+            transition: color 0.2s ease;
+        }
+
+        .msg-link-box a:hover {
+            color: var(--inst-red-600);
+        }
+
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            color: #6B7A90;
+            margin-top: 8px;
+        }
+
+        .bubble-user .msg-meta {
+            color: #C7D6EA;
+            justify-content: flex-end;
+        }
+
+        /* Loading Animation */
+        .typing-bar {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 3px;
+            background-color: var(--inst-blue-50);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--inst-blue-900), var(--inst-red-600), var(--inst-orange-500));
+            animation: progressSlide 1.4s ease-in-out infinite;
+        }
+
+        @keyframes progressSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(260%); }
+        }
+
+        .typing-content {
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dots-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background-color: var(--inst-blue-50);
+            border: 1px solid rgba(23, 59, 112, 0.12);
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            animation: dotBounce 1.4s infinite ease-in-out both;
+        }
+
+        .dot-1 { background-color: var(--inst-blue-900); animation-delay: -0.32s; }
+        .dot-2 { background-color: var(--inst-red-600); animation-delay: -0.16s; }
+        .dot-3 { background-color: var(--inst-orange-500); }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0.45); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .typing-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--inst-blue-900);
+        }
+
+        /* Validation Banner */
+        .error-banner {
+            padding: 10px 28px;
+            background-color: var(--inst-red-50);
+            border-top: 1px solid rgba(179, 38, 53, 0.2);
+            color: var(--inst-red-700);
+            font-size: 0.84rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .error-dismiss {
+            background: none;
+            border: none;
+            color: var(--inst-red-700);
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Input Form */
+        .chat-form {
+            padding: 20px 28px;
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 15px 44px 15px 18px;
+            border-radius: 14px;
+            border: 1px solid #CBD5E1;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            font-size: 0.96rem;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            background-color: var(--white);
+            border-color: var(--inst-blue-900);
+            box-shadow: 0 0 0 4px rgba(23, 59, 112, 0.1);
+        }
+
+        .input-search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+            pointer-events: none;
+        }
+
+        .btn-ask-now {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 26px;
+            border-radius: 14px;
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(23, 59, 112, 0.2);
+            transition: background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-ask-now:hover {
+            background-color: var(--inst-blue-800);
+        }
+
+        .btn-ask-now:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* =====================================================================
+           6. SUGGESTED QUESTIONS ("POPULAR STUDENT QUESTIONS")
+           ===================================================================== */
+        .suggested-section {
+            margin-top: 28px;
+        }
+
+        .suggested-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .dot-red {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--inst-red-600);
+        }
+
+        .suggested-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--inst-blue-900);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .suggested-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip-btn {
+            padding: 10px 16px;
+            border-radius: 12px;
+            background-color: var(--white);
+            color: var(--dark-text);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        .chip-btn:hover {
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            border-color: var(--inst-blue-900);
+        }
+
+        /* =====================================================================
+           5. FAQ CATEGORY SECTION ("EXPLORE CAMPUS INFORMATION")
+           ===================================================================== */
+        .categories-section {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 72px 0;
+        }
+
+        .section-header-center {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 44px;
+        }
+
+        .section-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background-color: var(--inst-blue-50);
+            color: var(--inst-blue-900);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
+        }
+
+        .dot-orange {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--inst-orange-500);
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--inst-blue-900);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtext {
+            color: var(--muted-text);
+            font-size: 0.98rem;
+            margin-top: 8px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px 20px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        .category-card:hover {
+            border-color: var(--inst-blue-900);
+            background-color: #FAFBFD;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(23, 59, 112, 0.08);
+        }
+
+        .category-card.active {
+            border: 2px solid var(--inst-blue-900);
+            background-color: var(--inst-blue-50);
+        }
+
+        .cat-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--inst-blue-50);
+            color: var(--inst-blue-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .category-card:hover .cat-icon-box,
+        .category-card.active .cat-icon-box {
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+        }
+
+        .cat-card-title {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--inst-blue-900);
+            line-height: 1.35;
+        }
+
+        .cat-card-desc {
+            font-size: 0.78rem;
+            color: var(--muted-text);
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+        .cat-card-footer {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #EEF2F6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--inst-blue-900);
+        }
+
+        .category-card:hover .cat-card-footer {
+            color: var(--inst-red-600);
+        }
+
+        /* Category Detail Drawer */
+        .category-detail-panel {
+            margin-top: 28px;
+            background-color: var(--light-bg);
+            border: 1px solid rgba(23, 59, 112, 0.22);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(23, 59, 112, 0.06);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .detail-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .detail-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .detail-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--inst-blue-900);
+        }
+
+        .detail-desc {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+        }
+
+        .btn-close-panel {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background-color: var(--white);
+            color: var(--dark-text);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-close-panel:hover {
+            background-color: var(--inst-red-600);
+            color: var(--white);
+            border-color: var(--inst-red-600);
+        }
+
+        .detail-questions-grid {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .cat-question-btn {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cat-question-btn:hover {
+            border-color: var(--inst-blue-900);
+            background-color: var(--inst-blue-50);
+        }
+
+        .cat-question-text {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .cat-question-btn:hover .cat-question-text {
+            color: var(--inst-blue-900);
+        }
+
+        .cat-send-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background-color: var(--inst-blue-50);
+            color: var(--inst-blue-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cat-question-btn:hover .cat-send-badge {
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+        }
+
+        /* =====================================================================
+           7. ABOUT SECTION ("ABOUT SATHYABAMA CONNECT")
+           ===================================================================== */
+        .about-section {
+            padding: 72px 0;
+        }
+
+        .about-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .about-illustration svg {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .about-heading {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--inst-blue-900);
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .about-text {
+            font-size: 1.02rem;
+            color: var(--muted-text);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .about-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .pillar-box {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .pillar-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background-color: var(--inst-blue-900);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .pillar-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--inst-blue-900);
+        }
+
+        .pillar-desc {
+            font-size: 0.76rem;
+            color: var(--muted-text);
+            margin-top: 4px;
+        }
+
+        /* =====================================================================
+           8. FOOTER
+           ===================================================================== */
+        .site-footer {
+            background-color: var(--inst-blue-950);
+            color: #DCE5F2;
+            padding: 56px 0 36px;
+            border-top: 4px solid var(--inst-red-600);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.8fr 1fr;
+            gap: 36px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-desc {
+            font-size: 0.88rem;
+            color: #C3D0E3;
+            margin-top: 14px;
+            max-width: 380px;
+        }
+
+        .footer-heading {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.88rem;
+        }
+
+        .footer-links a {
+            color: #C3D0E3;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--inst-orange-500);
+        }
+
+        .footer-portal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background-color: var(--inst-blue-900);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--white);
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .footer-portal-btn:hover {
+            background-color: var(--inst-orange-500);
+        }
+
+        .disclaimer-box {
+            margin-top: 28px;
+            padding: 15px 18px;
+            border-radius: 12px;
+            background-color: rgba(23, 59, 112, 0.75);
+            border-left: 4px solid var(--inst-orange-500);
+            font-size: 0.8rem;
+            color: #DCE5F2;
+        }
+
+        .disclaimer-box strong {
+            color: var(--white);
+        }
+
+        .copyright-row {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: #9FB1CA;
+        }
+
+        /* =====================================================================
+           RESPONSIVE BREAKPOINTS
+           ===================================================================== */
+        @media (max-width: 1024px) {
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .accent-bars,
+            .hero-actions,
+            .hero-meta {
+                justify-content: center;
+            }
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .about-card {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+            .hero-heading-primary {
+                font-size: 1.95rem;
+            }
+            .hero-heading-secondary {
+                font-size: 1.65rem;
+            }
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .detail-questions-grid,
+            .about-pillars,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .chatbot-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .chat-form {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px;
+            }
+            .chat-messages {
+                padding: 18px 16px;
+                height: 360px;
+            }
+            .bubble-bot,
+            .bubble-user {
+                max-width: 88%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. TOP NAVIGATION BAR
+         ===================================================================== -->
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="#home" class="brand-logo">
+                    <div class="brand-icon-box" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text-group">
+                        <span class="brand-title">SATHYABAMA <span>CONNECT</span></span>
+                        <span class="brand-subtitle">Campus Information &amp; FAQ Assistant</span>
+                    </div>
+                </a>
+
+                <nav class="nav-links" aria-label="Primary Navigation">
+                    <a href="#home">Home</a>
+                    <a href="#about-section">About</a>
+                    <a href="#categories-section">FAQ Categories</a>
+                    <a href="#contact-footer">Contact</a>
+                </nav>
+
+                <a href="#chatbot-section" class="nav-cta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>ASK YOUR QUESTION</span>
+                </a>
+
+                <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg id="menu-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="mobile-drawer hidden">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#about-section" class="mobile-nav-link">About</a>
+            <a href="#categories-section" class="mobile-nav-link">FAQ Categories</a>
+            <a href="#contact-footer" class="mobile-nav-link">Contact</a>
+            <a href="#chatbot-section" class="mobile-nav-link mobile-cta">ASK YOUR QUESTION</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. HERO SECTION
+             ===================================================================== -->
+        <section id="home" class="hero-section">
+            <div class="hero-left-stripe" aria-hidden="true"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-badge">
+                            <span class="status-dot-green"></span>
+                            <span>SATHYABAMA INSTITUTE OF SCIENCE AND TECHNOLOGY • CAMPUS PORTAL</span>
+                        </div>
+
+                        <h1 class="hero-heading-primary">YOUR CAMPUS. YOUR QUESTIONS.</h1>
+                        <h2 class="hero-heading-secondary">ONE SMART ASSISTANT.</h2>
+
+                        <div class="accent-bars" aria-hidden="true">
+                            <span class="bar-blue"></span>
+                            <span class="bar-red"></span>
+                            <span class="bar-orange"></span>
+                        </div>
+
+                        <p class="hero-description">
+                            Welcome to <strong>Sathyabama Connect</strong> – your smart campus information assistant. Get quick answers to your questions about academics, examinations, admissions, placements, hostel facilities, and everything related to Sathyabama.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#chatbot-section" class="btn-primary-blue">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D98232" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/>
+                                </svg>
+                                <span>ASK YOUR QUESTION</span>
+                            </a>
+                            <a href="#categories-section" class="btn-outline-blue">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B32635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <span>EXPLORE CATEGORIES</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-meta">
+                            <span><i class="status-dot-green"></i> Verified Campus Knowledge Base</span>
+                            <span><i class="dot-orange"></i> 10 Academic &amp; Student Categories</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-illustration">
+                        <svg viewBox="0 0 460 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sathyabama Connect Academic Information Illustration">
+                            <rect x="35" y="30" width="390" height="330" rx="28" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="2" />
+                            <path d="M35 58C35 42.536 47.536 30 63 30H145V38H63C51.9543 38 43 46.9543 43 58V125H35V58Z" fill="#B32635" />
+                            <rect x="152" y="30" width="36" height="8" rx="4" fill="#D98232" />
+                            <rect x="68" y="65" width="324" height="250" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                            <path d="M68 85C68 73.9543 76.9543 65 88 65H372C383.046 65 392 73.9543 392 85V112H68V85Z" fill="#173B70" />
+                            <circle cx="92" cy="88" r="4.5" fill="#B32635" />
+                            <circle cx="108" cy="88" r="4.5" fill="#D98232" />
+                            <circle cx="124" cy="88" r="4.5" fill="#438052" />
+                            <rect x="155" y="83" width="145" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.2" />
+                            <rect x="92" y="132" width="52" height="52" rx="14" fill="#F2F6FB" stroke="#173B70" stroke-opacity="0.2" stroke-width="1.5" />
+                            <path d="M118 144L100 153L118 162L136 153L118 144Z" fill="#173B70" />
+                            <path d="M107 157V166C107 166 112 170 118 170C124 170 129 166 129 166V157" stroke="#B32635" stroke-width="2.2" stroke-linecap="round" />
+                            <rect x="160" y="138" width="185" height="10" rx="5" fill="#173B70" />
+                            <rect x="160" y="156" width="140" height="8" rx="4" fill="#64748B" fill-opacity="0.5" />
+                            <rect x="160" y="171" width="110" height="8" rx="4" fill="#D98232" />
+                            <line x1="92" y1="204" x2="368" y2="204" stroke="#E2E8F0" stroke-width="1.5" />
+                            <rect x="92" y="220" width="210" height="34" rx="12" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="1.2" />
+                            <circle cx="110" cy="237" r="7" fill="#438052" />
+                            <rect x="126" y="233" width="150" height="8" rx="4" fill="#202B3C" fill-opacity="0.7" />
+                            <rect x="178" y="264" width="190" height="32" rx="12" fill="#173B70" />
+                            <rect x="196" y="276" width="145" height="8" rx="4" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3 & 4. MAIN CHATBOT SECTION & LOADING ANIMATION
+             ===================================================================== -->
+        <section id="chatbot-section" class="chatbot-wrapper">
+            <div class="chatbot-card">
+                <!-- Header -->
+                <div class="chatbot-header">
+                    <div class="bot-profile">
+                        <div class="bot-avatar-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>
+                            </svg>
+                            <span class="bot-online-badge" title="Assistant Online"></span>
+                        </div>
+                        <div>
+                            <h2 class="chatbot-title">SATHYABAMA SMART ASSISTANT</h2>
+                            <p class="chatbot-subtitle">How can we help you today?</p>
+                        </div>
+                    </div>
+
+                    <button id="clear-chat-btn" type="button" class="btn-clear-chat" title="Clear conversation">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        <span>Clear Chat</span>
+                    </button>
+                </div>
+
+                <!-- Messages Feed -->
+                <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+                    <div class="msg-row">
+                        <div class="msg-avatar-bot" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/>
+                            </svg>
+                        </div>
+                        <div class="bubble-bot">
+                            <p>
+                                Hello! Welcome to <strong style="color:#173B70;">Sathyabama Connect</strong>. I'm your campus FAQ assistant. Ask me anything about university-related information, and I'll help you find the answer.
+                            </p>
+                            <div class="msg-meta">
+                                <span class="status-dot-green"></span>
+                                <span>Sathyabama Smart Assistant • Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Animation -->
+                <div id="typing-indicator" class="typing-bar hidden">
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="typing-content">
+                        <div class="dots-pill">
+                            <span class="dot dot-1"></span>
+                            <span class="dot dot-2"></span>
+                            <span class="dot dot-3"></span>
+                        </div>
+                        <span class="typing-text">Your Sathyabama Assistant is thinking...</span>
+                    </div>
+                </div>
+
+                <!-- Validation Error Banner -->
+                <div id="input-error-banner" class="error-banner hidden">
+                    <span id="input-error-text">Please enter your question before clicking Ask Now.</span>
+                    <button type="button" id="close-error-btn" class="error-dismiss">Dismiss</button>
+                </div>
+
+                <!-- Query Form -->
+                <form id="chat-form" class="chat-form" novalidate>
+                    <div class="input-wrapper">
+                        <label for="user-query-input" class="sr-only">Type your question here</label>
+                        <input
+                            type="text"
+                            id="user-query-input"
+                            class="chat-input"
+                            autocomplete="off"
+                            maxlength="300"
+                            placeholder="Type your question here..."
+                        >
+                        <svg class="input-search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                    <button type="submit" id="send-query-btn" class="btn-ask-now">
+                        <span>ASK NOW</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D98232" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- =====================================================================
+                 6. SUGGESTED QUESTIONS ("POPULAR STUDENT QUESTIONS")
+                 ===================================================================== -->
+            <div class="suggested-section">
+                <div class="suggested-header">
+                    <span class="dot-red"></span>
+                    <h3 class="suggested-title">POPULAR STUDENT QUESTIONS</h3>
+                </div>
+                <div class="suggested-chips">
+                    <button type="button" class="chip-btn suggested-btn">How can I check my semester results?</button>
+                    <button type="button" class="chip-btn suggested-btn">Where can I find the academic calendar?</button>
+                    <button type="button" class="chip-btn suggested-btn">How do I contact my department?</button>
+                    <button type="button" class="chip-btn suggested-btn">What are the hostel facilities?</button>
+                    <button type="button" class="chip-btn suggested-btn">Where can I find placement information?</button>
+                    <button type="button" class="chip-btn suggested-btn">How can I apply for a bonafide certificate?</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. FAQ CATEGORY SECTION ("EXPLORE CAMPUS INFORMATION")
+             ===================================================================== -->
+        <section id="categories-section" class="categories-section">
+            <div class="container">
+                <div class="section-header-center">
+                    <div class="section-pill">
+                        <span class="dot-orange"></span>
+                        <span>University Knowledge Directory</span>
+                    </div>
+                    <h2 class="section-heading">EXPLORE CAMPUS INFORMATION</h2>
+                    <p class="section-subtext">Find answers across different university-related categories.</p>
+                </div>
+
+                <div id="category-grid" class="category-grid"></div>
+
+                <div id="category-detail-panel" class="category-detail-panel hidden">
+                    <div class="detail-header">
+                        <div class="detail-title-group">
+                            <div id="selected-cat-icon" class="detail-icon-box"></div>
+                            <div>
+                                <h3 id="selected-cat-title" class="detail-title">Category Title</h3>
+                                <p id="selected-cat-desc" class="detail-desc">Click any question below to ask the Sathyabama Smart Assistant.</p>
+                            </div>
+                        </div>
+                        <button type="button" id="close-category-panel" class="btn-close-panel">
+                            <span>Close ✕</span>
+                        </button>
+                    </div>
+                    <div id="category-questions-list" class="detail-questions-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. ABOUT SECTION ("ABOUT SATHYABAMA CONNECT")
+             ===================================================================== -->
+        <section id="about-section" class="about-section">
+            <div class="container">
+                <div class="about-card">
+                    <div class="about-grid">
+                        <div class="about-illustration">
+                            <svg viewBox="0 0 400 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Academic Campus Information Architecture">
+                                <rect x="20" y="20" width="360" height="290" rx="24" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="1.5" />
+                                <path d="M200 58L95 108H305L200 58Z" fill="#173B70" />
+                                <rect x="105" y="114" width="190" height="10" rx="3" fill="#B32635" />
+                                <rect x="122" y="132" width="18" height="82" rx="4" fill="#FFFFFF" stroke="#173B70" stroke-width="2" />
+                                <rect x="166" y="132" width="18" height="82" rx="4" fill="#FFFFFF" stroke="#173B70" stroke-width="2" />
+                                <rect x="216" y="132" width="18" height="82" rx="4" fill="#FFFFFF" stroke="#173B70" stroke-width="2" />
+                                <rect x="260" y="132" width="18" height="82" rx="4" fill="#FFFFFF" stroke="#173B70" stroke-width="2" />
+                                <rect x="98" y="220" width="204" height="10" rx="3" fill="#173B70" />
+                                <rect x="86" y="234" width="228" height="12" rx="4" fill="#D98232" />
+                                <rect x="115" y="262" width="170" height="28" rx="14" fill="#FFFFFF" stroke="#438052" stroke-width="1.5" />
+                                <circle cx="134" cy="276" r="5" fill="#438052" />
+                                <rect x="147" y="272" width="118" height="8" rx="4" fill="#202B3C" fill-opacity="0.75" />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <div class="section-pill">
+                                <span class="dot-red"></span>
+                                <span>Student Information Initiative</span>
+                            </div>
+
+                            <h2 class="about-heading">ABOUT SATHYABAMA CONNECT</h2>
+
+                            <div class="accent-bars" aria-hidden="true">
+                                <span class="bar-blue"></span>
+                                <span class="bar-orange"></span>
+                            </div>
+
+                            <p class="about-text">
+                                Sathyabama Connect is a student-oriented campus information assistant designed to make accessing university information easier. Our goal is to provide students and visitors with a convenient platform to explore academic information, university services, campus facilities, and frequently asked questions.
+                            </p>
+
+                            <div class="about-pillars">
+                                <div class="pillar-box">
+                                    <div class="pillar-icon">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="pillar-title">Easy Navigation</h3>
+                                    <p class="pillar-desc">Simple interface tailored for first-year students and visitors.</p>
+                                </div>
+
+                                <div class="pillar-box">
+                                    <div class="pillar-icon">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D98232" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="pillar-title">Verified Guidance</h3>
+                                    <p class="pillar-desc">Structured responses pointing to official university portals.</p>
+                                </div>
+
+                                <div class="pillar-box">
+                                    <div class="pillar-icon">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="pillar-title">API-Ready Design</h3>
+                                    <p class="pillar-desc">Modular vanilla JS ready for future database integration.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         8. FOOTER
+         ===================================================================== -->
+    <footer id="contact-footer" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand-logo">
+                        <div class="brand-icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D98232" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                        </div>
+                        <div class="brand-text-group">
+                            <span class="brand-title">SATHYABAMA <span>CONNECT</span></span>
+                            <span class="brand-subtitle">Your Campus. Your Questions. One Smart Assistant.</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        A centralized student-oriented FAQ assistant helping students, faculty members, parents, and campus visitors explore academic procedures and campus services at Sathyabama Institute of Science and Technology.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#chatbot-section">Sathyabama Smart Assistant</a></li>
+                        <li><a href="#categories-section">Explore Campus Information</a></li>
+                        <li><a href="#about-section">About Sathyabama Connect</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Official University Website</h4>
+                    <p style="font-size:0.88rem; color:#C3D0E3;">
+                        Access official university notifications, examination portals, admissions, and department directories directly:
+                    </p>
+                    <a href="https://www.sathyabama.ac.in/" target="_blank" rel="noopener noreferrer" class="footer-portal-btn">
+                        <span>https://www.sathyabama.ac.in/</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="disclaimer-box">
+                <strong>Disclaimer:</strong> Sathyabama Connect is an independent student-oriented information assistant and is not an official university communication channel. Please verify important information through official university sources.
+            </div>
+
+            <div class="copyright-row">
+                <span>© 2026 Sathyabama Connect. All Rights Reserved.</span>
+                <span>Sathyabama Institute of Science and Technology • Student Information Portal</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         9 & 10. VANILLA JAVASCRIPT: CHATBOT ENGINE & STRUCTURED FAQ DATASET
+         ===================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            // Inline SVG Icons Dictionary (No External Libraries Needed)
+            var CATEGORY_ICONS = {
+                admissions: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+                academics: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+                examinations: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>',
+                fees: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+                placements: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+                hostel: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+                transport: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg>',
+                library: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+                departments: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+                activities: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'
+            };
+
+            // Structured Sathyabama Campus FAQ Knowledge Base
+            var CAMPUS_FAQ_DATA = [
+                {
+                    id: "admissions",
+                    title: "Admissions & Eligibility",
+                    shortDesc: "Application procedures, entrance details, and program eligibility.",
+                    faqs: [
+                        {
+                            question: "How can I apply for admission to Sathyabama Institute of Science and Technology?",
+                            keywords: ["admission", "admissions", "apply", "application", "join", "enroll", "entrance"],
+                            answer: "Admissions to Undergraduate, Postgraduate, and Doctoral programs are processed through the official Sathyabama Admission Portal.\n• Visit the Admissions section on the official Sathyabama website.\n• Register your details, choose your desired program, and submit the online application.\n• Review the official prospectus for program-specific selection and entrance details.",
+                            linkText: "Visit Official Sathyabama Admissions",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        },
+                        {
+                            question: "Where can I check eligibility criteria for different courses?",
+                            keywords: ["eligibility", "criteria", "qualification", "marks", "percentage", "btech", "be", "mba"],
+                            answer: "Detailed eligibility criteria and qualifying subject requirements for Engineering, Science, Management, Law, Pharmacy, Nursing, and Dental programs are published in the official Admissions brochure on the university website.",
+                            linkText: "Check Official Eligibility Guidelines",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "academics",
+                    title: "Academics & Curriculum",
+                    shortDesc: "Academic calendar, bonafide certificates, and CBCS curriculum.",
+                    faqs: [
+                        {
+                            question: "Where can I find the academic calendar?",
+                            keywords: ["academic calendar", "calendar", "schedule", "holidays", "working days", "semester start"],
+                            answer: "The official Academic Calendar—listing semester commencement dates, assessment schedules, and university holidays—is available under the Academics section on the official Sathyabama website and through the student ERP portal.",
+                            linkText: "View Official Academics Portal",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        },
+                        {
+                            question: "How can I apply for a bonafide certificate?",
+                            keywords: ["bonafide", "certificate", "bonafide certificate", "letter", "student proof"],
+                            answer: "To obtain a Bonafide Certificate:\n• Submit an application through your respective Department Office or the Student ERP portal as instructed by your department.\n• Clearly mention the purpose (such as bank loan, passport, scholarship, internship, or travel concession).\n• Attach a copy of your University ID card and obtain approval from your Class Counselor and Head of Department (HoD).",
+                            linkText: "Visit Official University Portal",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        },
+                        {
+                            question: "Where can I download my course syllabus and curriculum?",
+                            keywords: ["syllabus", "curriculum", "cbcs", "credits", "regulation", "subjects"],
+                            answer: "Regulation-wise curriculum booklets and detailed course syllabi under the Choice Based Credit System (CBCS) are published on the official Sathyabama website under the Academics / Schools section.",
+                            linkText: "Explore Curriculum & Syllabi",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "examinations",
+                    title: "Examinations & Results",
+                    shortDesc: "Semester results, exam timetables, hall tickets, and regulations.",
+                    faqs: [
+                        {
+                            question: "How can I check my semester results?",
+                            keywords: ["semester results", "result", "results", "marks", "grade", "cgpa", "gpa", "revaluation"],
+                            answer: "Semester examination results and revaluation notifications are published exclusively on the official Sathyabama Examination Portal. Students can log in using their Register Number and credentials to view their grades.",
+                            linkText: "Go to Official Website for Results Portal",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        },
+                        {
+                            question: "How can I check my examination timetable and regulations?",
+                            keywords: ["timetable", "exam timetable", "exam regulations", "hall ticket", "exam", "rules"],
+                            answer: "End-semester and arrear examination timetables are released by the Office of the Controller of Examinations (CoE) on the official website prior to exams.\n• Students must carry their valid University ID Card and Hall Ticket to every exam.\n• Minimum attendance requirements as per university regulations apply for exam eligibility.",
+                            linkText: "Visit Official Controller of Examinations Info",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "fees",
+                    title: "Fees & Scholarships",
+                    shortDesc: "Online fee payment portals, receipts, and scholarship schemes.",
+                    faqs: [
+                        {
+                            question: "How can I pay my tuition or examination fees online?",
+                            keywords: ["fee", "fees", "fee structure", "payment", "tuition", "receipt", "online fee"],
+                            answer: "University tuition, hostel, and examination fees can be paid securely through the official online fee payment portal linked on the Sathyabama website or through authorized banking channels specified by the Accounts Office. Always save your transaction receipt for verification.",
+                            linkText: "Visit Official Portal for Fee Payment",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        },
+                        {
+                            question: "What scholarships are available for students?",
+                            keywords: ["scholarship", "scholarships", "concession", "financial aid", "merit"],
+                            answer: "Details regarding institutional merit scholarships, government scholarship schemes, and required documentation are available through the university scholarship/administrative office and the official Sathyabama website.",
+                            linkText: "Check Official University Website",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "placements",
+                    title: "Placements & Internships",
+                    shortDesc: "Campus recruitment drives, skill training, and internships.",
+                    faqs: [
+                        {
+                            question: "Where can I find placement information?",
+                            keywords: ["placement", "placements", "placement information", "job", "recruiters", "career", "training"],
+                            answer: "The Centre for Placement and Training manages campus recruitment drives, pre-placement training, and industry collaborations:\n• Visit the Placements section on the official Sathyabama website for recruiter lists and placement overviews.\n• Eligible students receive drive schedules and registration instructions through their Department Placement Coordinators and official placement portal.",
+                            linkText: "Explore Placements on Official Website",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        },
+                        {
+                            question: "What is the process for applying for internships?",
+                            keywords: ["internship", "internships", "noc", "inplant training", "industrial"],
+                            answer: "Students pursuing internships or in-plant training must obtain prior approval and a No Objection Certificate (NOC) from their Department Internship Coordinator and Head of Department, or apply via opportunities announced by the Placement Cell.",
+                            linkText: "Visit Official Sathyabama Website",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "hostel",
+                    title: "Hostel Facilities",
+                    shortDesc: "Boys & girls residential hostels, dining, and campus amenities.",
+                    faqs: [
+                        {
+                            question: "What are the hostel facilities?",
+                            keywords: ["hostel", "hostel facilities", "accommodation", "room", "mess", "warden", "stay"],
+                            answer: "Sathyabama offers separate on-campus residential hostels for boys and girls equipped with essential student amenities:\n• Well-ventilated furnished rooms with study facilities and 24/7 campus security.\n• Hygienic mess/dining halls serving balanced meals.\n• Access to medical facilities, Wi-Fi connectivity, laundry services, and recreational areas.\nFor room allotment and hostel guidelines, please contact the Hostel Office.",
+                            linkText: "Explore Campus & Hostel Life",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "transport",
+                    title: "Transportation",
+                    shortDesc: "University bus routes, boarding points, and transport passes.",
+                    faqs: [
+                        {
+                            question: "Does Sathyabama provide college bus transportation?",
+                            keywords: ["transport", "transportation", "bus", "bus routes", "commute", "bus pass", "shuttle"],
+                            answer: "Yes, Sathyabama operates an extensive fleet of university buses connecting major parts of Chennai and neighboring areas for day-scholar students and faculty. Route schedules, boarding points, and transport pass details are managed by the Campus Transport Office.",
+                            linkText: "Visit Official Campus Facilities Page",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "library",
+                    title: "Library & Laboratories",
+                    shortDesc: "Central library, e-journals, digital databases, and research labs.",
+                    faqs: [
+                        {
+                            question: "What resources are available in the Central Library and laboratories?",
+                            keywords: ["library", "laboratories", "labs", "books", "journals", "digital library", "e-resources"],
+                            answer: "The Central Library provides extensive academic and research support:\n• Thousands of textbooks, reference volumes, print journals, and thesis archives across all disciplines.\n• Access to subscribed e-journals, digital databases, and e-books.\n• Departmental laboratories and specialized research centres equipped for hands-on practical learning.",
+                            linkText: "Explore Library & Research Facilities",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "departments",
+                    title: "Departments & Courses",
+                    shortDesc: "Schools of study, degree programs, and department contacts.",
+                    faqs: [
+                        {
+                            question: "How do I contact my department?",
+                            keywords: ["contact", "department", "hod", "faculty", "phone", "email", "office", "contact my department"],
+                            answer: "Official department contact numbers, email addresses, and Head of Department (HoD) details are listed under the respective Schools/Departments sections and the Contact Us page on the official Sathyabama website.",
+                            linkText: "View Official Directory & Contact Details",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        },
+                        {
+                            question: "What courses and schools are offered at Sathyabama?",
+                            keywords: ["courses", "programs", "departments", "schools", "ece", "cse", "eee", "mech", "biotech", "law", "nursing"],
+                            answer: "Sathyabama offers Undergraduate, Postgraduate, and Doctoral programs across Schools of Computing, Electrical & Electronics, Mechanical, Building & Environment, Bio & Chemical Engineering, Science & Humanities, Management Studies, Law, Pharmacy, Nursing, Dental Sciences, and Architecture.",
+                            linkText: "Browse All Schools & Programs",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                },
+                {
+                    id: "activities",
+                    title: "Campus Life & Events",
+                    shortDesc: "Student clubs, technical symposiums, sports, NSS, and NCC.",
+                    faqs: [
+                        {
+                            question: "What clubs, sports, and campus events are available for students?",
+                            keywords: ["campus life", "events", "clubs", "activities", "symposium", "cultural", "sports", "nss", "ncc"],
+                            answer: "Students can join technical chapters (such as IEEE, ACM, SAE), cultural and literary clubs, innovation cells, sports teams, NSS, and NCC. Upcoming symposiums, workshops, and cultural fests are announced through official university channels and departmental notice boards.",
+                            linkText: "Explore Student Life at Sathyabama",
+                            linkUrl: "https://www.sathyabama.ac.in/"
+                        }
+                    ]
+                }
+            ];
+
+            // Vanilla JS Chatbot Matching Engine
+            function findAssistantResponse(rawQuery) {
+                var fallback = {
+                    found: false,
+                    text: "Sorry! I couldn't find a verified answer to your question. Please visit the official Sathyabama website for accurate information.",
+                    linkText: "Visit Official Sathyabama Website",
+                    linkUrl: "https://www.sathyabama.ac.in/"
+                };
+
+                var cleanQuery = rawQuery.toLowerCase().replace(/[^\w\s]/g, "").trim();
+                if (!cleanQuery) return fallback;
+
+                var stopWords = {
+                    what: 1, where: 1, how: 1, when: 1, who: 1, which: 1, is: 1, are: 1,
+                    the: 1, a: 1, an: 1, in: 1, on: 1, at: 1, to: 1, for: 1, of: 1,
+                    can: 1, i: 1, my: 1, me: 1, do: 1, does: 1, about: 1, tell: 1,
+                    please: 1, find: 1, get: 1
+                };
+
+                var queryTokens = cleanQuery.split(/\s+/).filter(function (w) {
+                    return !stopWords[w] && w.length > 1;
+                });
+
+                var bestMatch = null;
+                var highestScore = 0;
+
+                for (var i = 0; i < CAMPUS_FAQ_DATA.length; i++) {
+                    var category = CAMPUS_FAQ_DATA[i];
+                    for (var j = 0; j < category.faqs.length; j++) {
+                        var faq = category.faqs[j];
+                        var score = 0;
+                        var cleanQuestion = faq.question.toLowerCase().replace(/[^\w\s]/g, "");
+
+                        if (cleanQuestion === cleanQuery) {
+                            score += 100;
+                        } else if (cleanQuestion.indexOf(cleanQuery) !== -1 && cleanQuery.length > 6) {
+                            score += 40;
+                        }
+
+                        for (var k = 0; k < faq.keywords.length; k++) {
+                            var kw = faq.keywords[k].toLowerCase();
+                            if (cleanQuery.indexOf(kw) !== -1) {
+                                score += kw.indexOf(" ") !== -1 ? 18 : 10;
+                            }
+                        }
+
+                        for (var t = 0; t < queryTokens.length; t++) {
+                            if (cleanQuestion.indexOf(queryTokens[t]) !== -1) {
+                                score += 4;
+                            }
+                        }
+
+                        if (score > highestScore) {
+                            highestScore = score;
+                            bestMatch = {
+                                categoryTitle: category.title,
+                                answer: faq.answer,
+                                linkText: faq.linkText,
+                                linkUrl: faq.linkUrl
+                            };
+                        }
+                    }
+                }
+
+                if (bestMatch && highestScore >= 8) {
+                    return {
+                        found: true,
+                        category: bestMatch.categoryTitle,
+                        text: bestMatch.answer,
+                        linkText: bestMatch.linkText,
+                        linkUrl: bestMatch.linkUrl
+                    };
+                }
+
+                return fallback;
+            }
+
+            // DOM Elements
+            var chatForm = document.getElementById("chat-form");
+            var userInput = document.getElementById("user-query-input");
+            var sendBtn = document.getElementById("send-query-btn");
+            var chatMessages = document.getElementById("chat-messages");
+            var typingIndicator = document.getElementById("typing-indicator");
+            var clearChatBtn = document.getElementById("clear-chat-btn");
+            var errorBanner = document.getElementById("input-error-banner");
+            var errorText = document.getElementById("input-error-text");
+            var closeErrorBtn = document.getElementById("close-error-btn");
+
+            var categoryGrid = document.getElementById("category-grid");
+            var categoryDetailPanel = document.getElementById("category-detail-panel");
+            var selectedCatTitle = document.getElementById("selected-cat-title");
+            var selectedCatDesc = document.getElementById("selected-cat-desc");
+            var selectedCatIcon = document.getElementById("selected-cat-icon");
+            var categoryQuestionsList = document.getElementById("category-questions-list");
+            var closeCategoryPanelBtn = document.getElementById("close-category-panel");
+
+            var mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            var mobileMenu = document.getElementById("mobile-menu");
+            var menuIconOpen = document.getElementById("menu-icon-open");
+            var menuIconClose = document.getElementById("menu-icon-close");
+
+            var isProcessing = false;
+
+            function getCurrentTime() {
+                return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            }
+
+            function escapeHTML(str) {
+                var div = document.createElement("div");
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            function formatBotText(text) {
+                var escaped = escapeHTML(text);
+                var lines = escaped.split("\n");
+                var html = "";
+                var inList = false;
+
+                for (var i = 0; i < lines.length; i++) {
+                    var trimmed = lines[i].trim();
+                    if (trimmed.charAt(0) === "•") {
+                        if (!inList) {
+                            html += "<ul>";
+                            inList = true;
+                        }
+                        html += "<li>" + trimmed.substring(1).trim() + "</li>";
+                    } else {
+                        if (inList) {
+                            html += "</ul>";
+                            inList = false;
+                        }
+                        if (trimmed.length > 0) {
+                            html += "<p>" + trimmed + "</p>";
+                        }
+                    }
+                }
+
+                if (inList) html += "</ul>";
+                return html;
+            }
+
+            function scrollToBottom() {
+                chatMessages.scrollTo({
+                    top: chatMessages.scrollHeight,
+                    behavior: "smooth"
+                });
+            }
+
+            function showValidationError(message) {
+                errorText.textContent = message;
+                errorBanner.classList.remove("hidden");
+                userInput.focus();
+            }
+
+            function hideValidationError() {
+                errorBanner.classList.add("hidden");
+            }
+
+            closeErrorBtn.addEventListener("click", hideValidationError);
+
+            function appendUserMessage(query) {
+                var row = document.createElement("div");
+                row.className = "msg-row user-row";
+                row.innerHTML =
+                    '<div class="bubble-user">' +
+                        "<div>" + escapeHTML(query) + "</div>" +
+                        '<div class="msg-meta">You • ' + getCurrentTime() + "</div>" +
+                    "</div>" +
+                    '<div class="msg-avatar-user" aria-hidden="true">' +
+                        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
+                    "</div>";
+                chatMessages.appendChild(row);
+                scrollToBottom();
+            }
+
+            function appendBotMessage(responseObj) {
+                var row = document.createElement("div");
+                row.className = "msg-row";
+
+                var categoryTag = responseObj.category
+                    ? '<div class="msg-category-tag"><span class="status-dot-green"></span><span>' + escapeHTML(responseObj.category) + "</span></div>"
+                    : "";
+
+                var linkHTML = responseObj.linkUrl
+                    ? '<div class="msg-link-box"><a href="' + escapeHTML(responseObj.linkUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(responseObj.linkText || "Visit Official Sathyabama Website") + " ↗</a></div>"
+                    : "";
+
+                row.innerHTML =
+                    '<div class="msg-avatar-bot" aria-hidden="true">' +
+                        '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>' +
+                    "</div>" +
+                    '<div class="bubble-bot">' +
+                        categoryTag +
+                        "<div>" + formatBotText(responseObj.text) + "</div>" +
+                        linkHTML +
+                        '<div class="msg-meta">Sathyabama Smart Assistant • ' + getCurrentTime() + "</div>" +
+                    "</div>";
+
+                chatMessages.appendChild(row);
+                scrollToBottom();
+            }
+
+            function setTypingState(loading) {
+                isProcessing = loading;
+                sendBtn.disabled = loading;
+                if (loading) {
+                    typingIndicator.classList.remove("hidden");
+                } else {
+                    typingIndicator.classList.add("hidden");
+                }
+                scrollToBottom();
+            }
+
+            function handleUserQuery(queryText) {
+                if (isProcessing) return;
+
+                var trimmed = queryText.trim();
+                if (!trimmed) {
+                    showValidationError("Please enter your question before clicking Ask Now.");
+                    return;
+                }
+
+                hideValidationError();
+                userInput.value = "";
+                appendUserMessage(trimmed);
+                setTypingState(true);
+
+                var delay = Math.floor(Math.random() * 250) + 700;
+                setTimeout(function () {
+                    var response = findAssistantResponse(trimmed);
+                    setTypingState(false);
+                    appendBotMessage(response);
+                }, delay);
+            }
+
+            // Form Submit (Button & Enter Key)
+            chatForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                handleUserQuery(userInput.value);
+            });
+
+            // Clear Chat Button
+            clearChatBtn.addEventListener("click", function () {
+                if (isProcessing) return;
+                hideValidationError();
+                chatMessages.innerHTML =
+                    '<div class="msg-row">' +
+                        '<div class="msg-avatar-bot" aria-hidden="true">' +
+                            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>' +
+                        "</div>" +
+                        '<div class="bubble-bot">' +
+                            '<p>Hello! Welcome to <strong style="color:#173B70;">Sathyabama Connect</strong>. I\'m your campus FAQ assistant. Ask me anything about university-related information, and I\'ll help you find the answer.</p>' +
+                            '<div class="msg-meta"><span class="status-dot-green"></span><span>Sathyabama Smart Assistant • ' + getCurrentTime() + "</span></div>" +
+                        "</div>" +
+                    "</div>";
+                userInput.focus();
+            });
+
+            // Suggested Question Chips
+            var suggestedButtons = document.querySelectorAll(".suggested-btn");
+            for (var s = 0; s < suggestedButtons.length; s++) {
+                suggestedButtons[s].addEventListener("click", function () {
+                    handleUserQuery(this.textContent.trim());
+                });
+            }
+
+            // Render 10 FAQ Category Cards
+            function renderCategoryCards() {
+                var html = "";
+                for (var i = 0; i < CAMPUS_FAQ_DATA.length; i++) {
+                    var cat = CAMPUS_FAQ_DATA[i];
+                    html +=
+                        '<button type="button" class="category-card" data-cat-id="' + cat.id + '">' +
+                            "<div>" +
+                                '<div class="cat-icon-box">' + (CATEGORY_ICONS[cat.id] || "") + "</div>" +
+                                '<h3 class="cat-card-title">' + escapeHTML(cat.title) + "</h3>" +
+                                '<p class="cat-card-desc">' + escapeHTML(cat.shortDesc) + "</p>" +
+                            "</div>" +
+                            '<div class="cat-card-footer">' +
+                                "<span>View Questions</span>" +
+                                "<span>›</span>" +
+                            "</div>" +
+                        "</button>";
+                }
+                categoryGrid.innerHTML = html;
+
+                var cards = document.querySelectorAll(".category-card");
+                for (var c = 0; c < cards.length; c++) {
+                    cards[c].addEventListener("click", function () {
+                        openCategoryDetail(this.getAttribute("data-cat-id"));
+                    });
+                }
+            }
+
+            function openCategoryDetail(categoryId) {
+                var category = null;
+                for (var i = 0; i < CAMPUS_FAQ_DATA.length; i++) {
+                    if (CAMPUS_FAQ_DATA[i].id === categoryId) {
+                        category = CAMPUS_FAQ_DATA[i];
+                        break;
+                    }
+                }
+                if (!category) return;
+
+                var cards = document.querySelectorAll(".category-card");
+                for (var c = 0; c < cards.length; c++) {
+                    if (cards[c].getAttribute("data-cat-id") === categoryId) {
+                        cards[c].classList.add("active");
+                    } else {
+                        cards[c].classList.remove("active");
+                    }
+                }
+
+                selectedCatTitle.textContent = category.title;
+                selectedCatDesc.textContent = category.shortDesc;
+                selectedCatIcon.innerHTML = CATEGORY_ICONS[category.id] || "";
+
+                var qHtml = "";
+                for (var q = 0; q < category.faqs.length; q++) {
+                    var faq = category.faqs[q];
+                    qHtml +=
+                        '<button type="button" class="cat-question-btn" data-question="' + escapeHTML(faq.question) + '">' +
+                            '<span class="cat-question-text">' + escapeHTML(faq.question) + "</span>" +
+                            '<span class="cat-send-badge">➤</span>' +
+                        "</button>";
+                }
+                categoryQuestionsList.innerHTML = qHtml;
+                categoryDetailPanel.classList.remove("hidden");
+                categoryDetailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+                var qBtns = document.querySelectorAll(".cat-question-btn");
+                for (var b = 0; b < qBtns.length; b++) {
+                    qBtns[b].addEventListener("click", function () {
+                        var question = this.getAttribute("data-question");
+                        document.getElementById("chatbot-section").scrollIntoView({ behavior: "smooth", block: "center" });
+                        handleUserQuery(question);
+                    });
+                }
+            }
+
+            closeCategoryPanelBtn.addEventListener("click", function () {
+                categoryDetailPanel.classList.add("hidden");
+                var cards = document.querySelectorAll(".category-card");
+                for (var c = 0; c < cards.length; c++) {
+                    cards[c].classList.remove("active");
+                }
+            });
+
+            // Mobile Menu Toggle
+            mobileMenuBtn.addEventListener("click", function () {
+                var isHidden = mobileMenu.classList.contains("hidden");
+                mobileMenu.classList.toggle("hidden");
+                menuIconOpen.classList.toggle("hidden", isHidden);
+                menuIconClose.classList.toggle("hidden", !isHidden);
+                mobileMenuBtn.setAttribute("aria-expanded", String(isHidden));
+            });
+
+            var mobileLinks = document.querySelectorAll(".mobile-nav-link");
+            for (var m = 0; m < mobileLinks.length; m++) {
+                mobileLinks[m].addEventListener("click", function () {
+                    mobileMenu.classList.add("hidden");
+                    menuIconOpen.classList.remove("hidden");
+                    menuIconClose.classList.add("hidden");
+                    mobileMenuBtn.setAttribute("aria-expanded", "false");
+                });
+            }
+
+            renderCategoryCards();
+        })();
+    </script>
+</body>
+</html>
